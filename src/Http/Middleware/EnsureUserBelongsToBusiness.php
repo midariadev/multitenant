@@ -15,6 +15,8 @@ class EnsureUserBelongsToBusiness
 
         abort_unless($user instanceof $userModel, 401);
 
+        abort_unless($user->isBusinessAccountActive(), 403);
+
         if ($user->currentMembership() !== null) {
             return $next($request);
         }

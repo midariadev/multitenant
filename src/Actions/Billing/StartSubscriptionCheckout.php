@@ -348,7 +348,7 @@ class StartSubscriptionCheckout
      * Where the provider sends the customer back: the page that follows this
      * payment until its webhook settles it. Built from `APP_URL`, like every
      * link that leaves the application, never from the request's host.
-     * Landing there conbusinesses nothing.
+     * Landing there confirms nothing.
      */
     private function returnUrl(BillingPayment $payment): string
     {

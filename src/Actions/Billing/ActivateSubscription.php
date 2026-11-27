@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Puts a business on a plan for one paid period: the one way a subscription
  * becomes Active, whether an operator runs `billing:activate-subscription` or
- * a provider conbusinesses a payment. Each call buys exactly one interval, so the
+ * a provider confirms a payment. Each call buys exactly one interval, so the
  * caller decides whether a period was bought — `SettleBillingPayment` only
  * calls it for the report that approved a payment, once.
  *

@@ -119,7 +119,7 @@ final class BusinessSeats
         ]);
 
         throw ValidationException::withMessages([
-            $field => __('We could not conbusiness the plan of this business, so nobody can join it for now. Please contact support.'),
+            $field => __('We could not confirm the plan of this business, so nobody can join it for now. Please contact support.'),
         ]);
     }
 

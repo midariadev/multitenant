@@ -16,7 +16,7 @@ use Throwable;
  * The provider's webhook settles a payment within seconds. When one is lost
  * or late, or the provider was briefly unreachable, a payment can stay
  * Pending; this asks the provider about it again through
- * `ConbusinessBillingPaymentWithProvider`, which checks the answer is about this
+ * `ConfirmBillingPaymentWithProvider`, which checks the answer is about this
  * payment and feeds it to `SettleBillingPayment` — the same transaction, row
  * lock and `becameApproved()` gate as the webhook, so the two can race freely
  * and a subscription is still activated once. Nothing here decides a
@@ -41,7 +41,7 @@ use Throwable;
  */
 class ReconcilePendingBillingPayments
 {
-    public function __construct(private ConbusinessBillingPaymentWithProvider $conbusinessBillingPaymentWithProvider) {}
+    public function __construct(private ConfirmBillingPaymentWithProvider $confirmBillingPaymentWithProvider) {}
 
     public function handle(?int $limit = null): PendingReconciliationReport
     {
@@ -109,8 +109,8 @@ class ReconcilePendingBillingPayments
 
         try {
             $update = $byReference
-                ? $this->conbusinessBillingPaymentWithProvider->handleByReference($payment)
-                : $this->conbusinessBillingPaymentWithProvider->handle($payment, (string) $payment->provider_payment_id);
+                ? $this->confirmBillingPaymentWithProvider->handleByReference($payment)
+                : $this->confirmBillingPaymentWithProvider->handle($payment, (string) $payment->provider_payment_id);
         } catch (InvalidArgumentException $exception) {
             // A provider that is not configured is the application's problem, not the
             // payment's: reported so it is seen, and the run goes on.

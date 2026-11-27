@@ -84,7 +84,13 @@ class AcceptBusinessInvitation
 
     private function guardAgainstExistingBusiness(Model $user): void
     {
-        if ($user->belongsToBusiness()) {
+        if (! $user->isBusinessAccountActive()) {
+            throw ValidationException::withMessages([
+                'account' => __('This account is inactive.'),
+            ]);
+        }
+
+        if ($user->currentMembership() !== null) {
             throw ValidationException::withMessages([
                 'invitation' => __('You already belong to a business.'),
             ]);

@@ -28,7 +28,7 @@ use InvalidArgumentException;
  *
  * A payment that is no longer Pending is not asked about at all.
  */
-class ConbusinessBillingPaymentWithProvider
+class ConfirmBillingPaymentWithProvider
 {
     /**
      * Ids are opaque, but no provider's are long or made of anything but

@@ -40,7 +40,7 @@ class SyncPlanCatalogCommand extends Command
     {
         $write = (bool) $this->option('write');
 
-        if ($write && ! $this->conbusinessToProceed('Plan prices change what every checkout charges from now on.')) {
+        if ($write && ! $this->confirmToProceed('Plan prices change what every checkout charges from now on.')) {
             return self::FAILURE;
         }
 

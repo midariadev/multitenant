@@ -14,6 +14,7 @@ use Midariadev\Multitenant\Console\Commands\ReconcileBillingPaymentRefundsComman
 use Midariadev\Multitenant\Console\Commands\ReconcilePendingBillingPaymentsCommand;
 use Midariadev\Multitenant\Console\Commands\SyncPlanCatalogCommand;
 use Midariadev\Multitenant\Console\Commands\VerifySubscriptionPeriodsCommand;
+use Midariadev\Multitenant\Http\Middleware\EnsureAccountIsActive;
 use Midariadev\Multitenant\Http\Middleware\EnsureSubscriptionAllowsWrites;
 use Midariadev\Multitenant\Http\Middleware\EnsureUserBelongsToBusiness;
 
@@ -28,6 +29,7 @@ class MultitenantServiceProvider extends ServiceProvider
 
     public function boot(Router $router): void
     {
+        $router->aliasMiddleware('multitenant.account.active', EnsureAccountIsActive::class);
         $router->aliasMiddleware('multitenant.business', EnsureUserBelongsToBusiness::class);
         $router->aliasMiddleware('multitenant.subscribed', EnsureSubscriptionAllowsWrites::class);
 

@@ -17,5 +17,22 @@
                 "Midariadev\\Multitenant\\MultitenantServiceProvider"
             ]
         }
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.1",
+        "pestphp/pest-plugin-laravel": "^5.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Midariadev\\Multitenant\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
     }
 }

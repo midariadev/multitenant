@@ -20,9 +20,14 @@ trait HasBusinesses
         return $this->hasMany(BusinessMember::class, 'user_id');
     }
 
+    public function isBusinessAccountActive(): bool
+    {
+        return ($this->getAttributes()['deactivated_at'] ?? null) === null;
+    }
+
     public function currentMembership(): ?BusinessMember
     {
-        if ($this->current_business_id === null) {
+        if (! $this->isBusinessAccountActive() || $this->current_business_id === null) {
             return null;
         }
 
