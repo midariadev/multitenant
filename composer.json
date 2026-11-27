@@ -1,0 +1,21 @@
+{
+    "name": "midariadev/multitenant",
+    "description": "Business tenancy, plans and subscriptions for Laravel.",
+    "type": "library",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.17"
+    },
+    "autoload": {
+        "psr-4": {
+            "Midariadev\\Multitenant\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Midariadev\\Multitenant\\MultitenantServiceProvider"
+            ]
+        }
+    }
+}
